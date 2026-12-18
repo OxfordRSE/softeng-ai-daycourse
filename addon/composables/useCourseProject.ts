@@ -1,6 +1,6 @@
 import { computed, ref } from 'vue'
 
-export type CourseProjectId = 'sir' | 'reaction-time'
+export type CourseProjectId = 'sir' | 'reaction-time' | 'brillouin'
 
 export interface CourseProject {
   id: CourseProjectId
@@ -14,6 +14,12 @@ export const PROJECTS: CourseProject[] = [
     id: 'sir',
     name: 'SIR Epidemic Simulator',
     summary: 'Epidemic modelling with a deterministic discrete-time SIR simulator.',
+  },
+  {
+    id: 'brillouin',
+    name: 'Visualise Brillouin Zone',
+    summary: 'Construct and visualise Brillouin zones in two-dimensional lattice.',
+    placeholder: true,
   },
   /*{
     id: 'reaction-time',

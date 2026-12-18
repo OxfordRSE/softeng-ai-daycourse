@@ -396,14 +396,14 @@ AI-generated code should meet the same standards as human-written code
 ```python
 def calc(a,b,c=2):
  x=a+b+c
- y=( a+b+c)/ 3 
+ y=( a+b+c)/ 3
  return  { 'sum':x ,"avg":y }
 ```
 
 ```python
 def calc(a, b, c=2):
     x = a + b + c
-    y = (a + b + c) / 3 
+    y = (a + b + c) / 3
     return {"sum": x, "avg": y}
 ```
 
@@ -558,9 +558,22 @@ Does the agent understand the task and its boundaries?
 
 ---
 
-# Practical 2b — Build the SIR simulator
+# Practical 2b — Build the project
 
 <span />
+
+<CourseProject>
+  <template #sir>
+
+Project: **SIR Epidemic Simulator**
+
+  </template>
+  <template #brillouin>
+
+Project: **Visualise Brillouin Zone**
+
+  </template>
+</CourseProject>
 
 Ask Copilot to implement the agreed specification.
 
@@ -581,13 +594,18 @@ Inspect the files Copilot creates.
 We are delegating implementation, not the responsibility for understanding what was built
 ::
 
+<ProjectSelector />
+
 ---
 
-# Practical 2c — Run your simulator
+# Practical 2c — Run your application
 
 <span />
 
 Run the application:
+
+<CourseProject>
+  <template #sir>
 
 ```bash
 python sir.py --beta 0.3 --gamma 0.1
@@ -604,6 +622,31 @@ Ask Copilot to explain any results you find surprising.
 ::question
 Does the behaviour seem consistent with the SIR model?
 ::
+
+  </template>
+  <template #brillouin>
+
+```bash
+python brillouin.py --zone 2 --output zone-2.png
+```
+
+Experiment with the parameters:
+
+- Open `zone-2.png`, does it look right?
+- Try `--zone 1` and `--zone 3`.
+- What happens when you provide `--lattice-constant 2`?
+- What happens when you provide `--no-show-bisector`?
+
+Ask Copilot to explain any results you find surprising.
+
+::question
+How do we know if the shown Brillouin zone is correct?
+::
+
+  </template>
+</CourseProject>
+
+<ProjectSelector />
 
 ---
 
@@ -630,17 +673,18 @@ What did Ruff identify or change? Does this establish that the software behaves 
 <!--
 Presenter demonstration:
 
-Add an unused variable to sir.py, for example:
+Add an unused local variable inside an existing function in the selected
+project's application file (`sir.py` or `brillouin.py`), for example:
 
     unused = 42
 
 Run:
-    ruff check sir.py
+    ruff check .
 
 Show the F841 warning, then remove the variable.
 
 Explain that Ruff detects certain code-quality problems,
-but cannot establish that the SIR model is correct.
+but cannot establish that the application's scientific results are correct.
 -->
 
 ---
@@ -671,12 +715,28 @@ Finished the core practical?
 
 Choose a challenge:
 
+<CourseProject>
+<template #sir>
+
 - **Improve the CLI:** Add an option to display daily S, I and R values
 - **Investigate behaviour:** Explore how the ratio of transmission to recovery affects epidemic growth
 - **Improve documentation:** Ask AI to add a usage example to `README.md`
 - **Try another interface:** Use Copilot CLI in the terminal to inspect or extend the project
 
+</template>
+<template #brillouin>
+
+- **Improve the CLI:** Add an option to disable legend/show multiple zones
+- **Investigate behaviour:** Try `--zone 4`, what do you see?
+- **Improve documentation:** Ask AI to add a usage example to `README.md`
+- **Try another interface:** Use Copilot CLI in the terminal to inspect or extend the project
+
+</template>
+</CourseProject>
+
 Keep changes small and review what the agent produces.
+
+<ProjectSelector />
 
 ---
 

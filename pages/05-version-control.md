@@ -150,11 +150,11 @@ layout: two-cols-header
     arc="-0.4"
     head-size="15"
   />
-  
+
   <div class="absolute top-16.5 left--30">
     <code>git add</code>
   </div>
-  
+
   <FancyArrow
     x1="100"
     y1="235"
@@ -163,7 +163,7 @@ layout: two-cols-header
     arc="-0.4"
     head-size="15"
   />
-  
+
   <FancyArrow
     x1="360"
     y1="267"
@@ -176,7 +176,7 @@ layout: two-cols-header
   <div class="absolute top-41.5 left-50 w-30">
     <code>git commit</code>
   </div>
-  
+
   <FancyArrow
     x1="410"
     y1="340"
@@ -185,7 +185,7 @@ layout: two-cols-header
     arc="0.4"
     head-size="15"
   />
-  
+
 </div>
 
 ::right::
@@ -354,6 +354,13 @@ git switch -c sir-model
 ```
 
   </template>
+  <template #brillouin>
+
+```bash
+git switch -c support-rect
+```
+
+  </template>
 </CourseProject>
 
 **3. Stage your changes**
@@ -363,6 +370,15 @@ git switch -c sir-model
 
 ```bash
 git add sir.py test_sir.py AGENTS.md
+git status
+git diff --staged
+```
+
+  </template>
+  <template #brillouin>
+
+```bash
+git add brillouin.py test_brillouin.py AGENTS.md
 git status
 git diff --staged
 ```
@@ -388,6 +404,13 @@ git commit -m "Implement and test SIR simulator"
 ```
 
   </template>
+  <template #brillouin>
+
+```bash
+git commit -m "Implement and test rectangular zones"
+```
+
+  </template>
 </CourseProject>
 
 **5. Merge into `main`**
@@ -398,6 +421,14 @@ git commit -m "Implement and test SIR simulator"
 ```bash
 git switch main  # the new files disappear
 git merge sir-model  # the files reappear
+```
+
+  </template>
+  <template #brillouin>
+
+```bash
+git switch main  # the new files disappear
+git merge support-rect  # the files reappear
 ```
 
   </template>
@@ -480,8 +511,6 @@ layout: two-cols-header
 
 ::note
 Git provides a record of changes and a safe starting point for experimentation
-::
-
 ::
 
 ---

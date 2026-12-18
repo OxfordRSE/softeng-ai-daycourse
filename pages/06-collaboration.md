@@ -476,6 +476,30 @@ Do not merge the pull request.
 ```
 
   </template>
+  <template #brillouin>
+
+**1. Start Copilot CLI**
+
+```bash
+copilot
+```
+
+**2. Delegate the task**
+
+Switch to `Autopilot` / `Build` mode and provide the prompt:
+
+```text
+Implement a Streamlit app for the Brillouin visualiser in `app.py`.
+Reuse `construct_zone` with both square and rectangular lattice support. Follow the current plotting behaviour in `plot_zone`.
+Allow users to adjust the two lattice constants a and b, select one zone (from zone 1 to 10) and toggle bisectors (default on). Extend lattice coverage as needed for orders 1-10. Preserve the completeness check and existing behaviour.
+Record dependencies in `requirements.txt` and update `README.md` with instructions for running the application.
+Create a feature branch, commit and push the changes, and open a pull request against `main` in this repository.
+Test orders 1-10 for square and rectangular inputs; run all checks and report results.
+
+Do not merge the pull request.
+```
+
+  </template>
 </CourseProject>
 
 ::note
@@ -548,6 +572,13 @@ git pull
 
 ::question
 Can you change the parameters and see the epidemic curves respond?
+::
+
+  </template>
+  <template #brillouin>
+
+::question
+Can you vary $a$ and $b$, select zones up to 10 and hide the bisectors?
 ::
 
   </template>

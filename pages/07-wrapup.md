@@ -26,13 +26,32 @@ We've tested that:
 <li> Vaccination changes the initial populations correctly</li>
 
   </template>
+  <template #brillouin>
+
+Our Brillouin visualiser assumes an infinite, perfect two-dimensional lattice
+where the primitive lattice vectors are perpendicular to each other.
+
+  </template>
 </CourseProject>
 
 Our tests pass. CI is green. The code has been reviewed.
 
+<CourseProject>
+  <template #sir>
+
 But consider a population where individuals have very different contact patterns.
 
 **Our software may be correct, but our scientific model may be inappropriate.**
+
+  </template>
+  <template #brillouin>
+
+But what if we want to model a two-dimensional hexagonal lattice?
+
+**Our software may be correct, but our scientific model may be incomplete.**
+
+  </template>
+</CourseProject>
 
 ::right::
 
