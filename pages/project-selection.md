@@ -71,7 +71,7 @@ $\gamma$ (Recovery rate)
 </div>
 
   </template>
-  <template #visualise-brillouin-zone>
+  <template #brillouin>
 
 <div class="grid grid-cols-3 gap-6 items-center">
 
