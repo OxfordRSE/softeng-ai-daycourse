@@ -598,11 +598,14 @@ We are delegating implementation, not the responsibility for understanding what 
 
 ---
 
-# Practical 2c — Run your simulator
+# Practical 2c — Run your application
 
 <span />
 
 Run the application:
+
+<CourseProject>
+  <template #sir>
 
 ```bash
 python sir.py --beta 0.3 --gamma 0.1
@@ -619,6 +622,31 @@ Ask Copilot to explain any results you find surprising.
 ::question
 Does the behaviour seem consistent with the SIR model?
 ::
+
+  </template>
+  <template #brillouin>
+
+```bash
+python brillouin.py --zone 2 --output zone-2.png
+```
+
+Experiment with the parameters:
+
+- Open `zone-2.png`, does it look right?
+- Try `--zone 1` and `--zone 3`.
+- What happens when you provide `--lattice-constant 2`?
+- What happens when you provide `--no-show-bisector`?
+
+Ask Copilot to explain any results you find surprising.
+
+::question
+How do we know if the shown Brillouin zone is correct?
+::
+
+  </template>
+</CourseProject>
+
+<ProjectSelector />
 
 ---
 
@@ -686,12 +714,28 @@ Finished the core practical?
 
 Choose a challenge:
 
+<CourseProject>
+<template #sir>
+
 - **Improve the CLI:** Add an option to display daily S, I and R values
 - **Investigate behaviour:** Explore how the ratio of transmission to recovery affects epidemic growth
 - **Improve documentation:** Ask AI to add a usage example to `README.md`
 - **Try another interface:** Use Copilot CLI in the terminal to inspect or extend the project
 
+</template>
+<template #brillouin>
+
+- **Improve the CLI:** Add an option to disable legend/show multiple zones
+- **Investigate behaviour:** Try `--zone 4`, what do you see?
+- **Improve documentation:** Ask AI to add a usage example to `README.md`
+- **Try another interface:** Use Copilot CLI in the terminal to inspect or extend the project
+
+</template>
+</CourseProject>
+
 Keep changes small and review what the agent produces.
+
+<ProjectSelector />
 
 ---
 
