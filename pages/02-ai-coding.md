@@ -396,14 +396,14 @@ AI-generated code should meet the same standards as human-written code
 ```python
 def calc(a,b,c=2):
  x=a+b+c
- y=( a+b+c)/ 3 
+ y=( a+b+c)/ 3
  return  { 'sum':x ,"avg":y }
 ```
 
 ```python
 def calc(a, b, c=2):
     x = a + b + c
-    y = (a + b + c) / 3 
+    y = (a + b + c) / 3
     return {"sum": x, "avg": y}
 ```
 
@@ -558,9 +558,22 @@ Does the agent understand the task and its boundaries?
 
 ---
 
-# Practical 2b — Build the SIR simulator
+# Practical 2b — Build the project
 
 <span />
+
+<CourseProject>
+  <template #sir>
+
+Project: **SIR Epidemic Simulator**
+
+  </template>
+  <template #brillouin>
+
+Project: **Visualise Brillouin Zone**
+
+  </template>
+</CourseProject>
 
 Ask Copilot to implement the agreed specification.
 
@@ -580,6 +593,8 @@ Inspect the files Copilot creates.
 ::note
 We are delegating implementation, not the responsibility for understanding what was built
 ::
+
+<ProjectSelector />
 
 ---
 
