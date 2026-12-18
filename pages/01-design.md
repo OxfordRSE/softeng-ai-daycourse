@@ -48,6 +48,20 @@ What should the dashboard actually do?
 <li>Export results for further analysis?</li>
 
   </template>
+  <template #brillouin>
+
+<span />
+
+A research group wants to explore **Brillouin zones for crystal lattices**. The intended users, supported lattices and useful visualisations have not yet been established.
+
+What should the software help researchers understand?
+
+<li>Which lattice types and dimensions should be supported?</li>
+<li>How should reciprocal-space points and zone boundaries be shown?</li>
+<li>Which parameters or views should users be able to change?</li>
+<li>What assumptions should be made explicit?</li>
+
+  </template>
 </CourseProject>
 
 Different researchers could reasonably make different design decisions.
@@ -77,6 +91,18 @@ This leaves important questions unanswered:
 <li>What should the results communicate?</li>
 
   </template>
+  <template #brillouin>
+
+Build an interactive visualiser for exploring Brillouin zones.
+
+This leaves important questions unanswered:
+
+<li>Which lattice should it represent?</li>
+<li>Which Brillouin zones should it display?</li>
+<li>How should reciprocal-space points and boundaries be shown?</li>
+<li>What should users be able to change?</li>
+
+  </template>
 </CourseProject>
 
 ::right::
@@ -93,6 +119,15 @@ The dashboard should:
 <li>Allow users to adjust transmission and recovery parameters</li>
 <li>Display susceptible, infected and recovered populations over time</li>
 <li>Clearly communicate the model's assumptions</li>
+
+  </template>
+  <template #brillouin>
+
+The visualiser should:
+<li>Use a square crystal lattice and its reciprocal lattice</li>
+<li>Display the first Brillouin zone in reciprocal space</li>
+<li>Show the Bragg lines that define the zone boundaries</li>
+<li>Clearly communicate its assumptions and coordinate units</li>
 
   </template>
 </CourseProject>
@@ -222,6 +257,21 @@ The objective is to explore requirements, not to write code.
 ::
 
   </template>
+  <template #brillouin>
+
+<span />
+
+A research group wants to develop a graphical interface for visualising Brillouin zones in 2D lattice.
+
+However, its **requirements, intended users and limitations** have not yet been established.
+
+Your task is to use ChatGPT to explore the design.
+
+::note
+The objective is to explore requirements, not to write code.
+::
+
+  </template>
 </CourseProject>
 
 <ProjectSelector />
@@ -242,6 +292,32 @@ Ask ChatGPT:
 ```text
 I want to design an interactive dashboard for exploring
 a simple SIR epidemic model.
+
+Interview me to help establish the requirements.
+Ask one question at a time, explain alternatives where
+useful, and challenge my assumptions.
+
+Do not write code yet.
+```
+
+Discuss the design with AI. Make decisions, ask questions and explore alternatives.
+
+::question
+Which decisions require your judgement rather than AI's?
+::
+
+  </template>
+  <template #brillouin>
+
+<span />
+
+Open [chatgpt.com](https://chatgpt.com) and start a new conversation.
+
+Ask ChatGPT:
+
+```text
+I want to design a graphical interface for visualising
+Brillouin zones in a 2D lattice.
 
 Interview me to help establish the requirements.
 Ask one question at a time, explain alternatives where
