@@ -52,14 +52,15 @@ What should the dashboard actually do?
 
 <span />
 
-A research group wants to explore **Brillouin zones for crystal lattices**. The intended users, supported lattices and useful visualisations have not yet been established.
+A research group wants to visualise **Brillouin zones in lattices**.
 
-What should the software help researchers understand?
+What should the visualiser actually do?
 
-<li>Which lattice types and dimensions should be supported?</li>
-<li>How should reciprocal-space points and zone boundaries be shown?</li>
+<li>Dimension of the lattice?</li>
+<li>The lattice types supported?</li>
+<li>How should reciprocal-space points and Bragg planes/lines be shown?</li>
 <li>Which parameters or views should users be able to change?</li>
-<li>What assumptions should be made explicit?</li>
+<li>How many Brillouin zones should be supported?</li>
 
   </template>
 </CourseProject>
@@ -93,12 +94,12 @@ This leaves important questions unanswered:
   </template>
   <template #brillouin>
 
-Build an interactive visualiser for exploring Brillouin zones.
+Build a graphical interface for exploring Brillouin zones.
 
 This leaves important questions unanswered:
 
-<li>Which lattice should it represent?</li>
-<li>Which Brillouin zones should it display?</li>
+<li>Dimension of the lattice?</li>
+<li>Order of Brillouin zones supported?</li>
 <li>How should reciprocal-space points and boundaries be shown?</li>
 <li>What should users be able to change?</li>
 
@@ -124,10 +125,10 @@ The dashboard should:
   <template #brillouin>
 
 The visualiser should:
-<li>Use a square crystal lattice and its reciprocal lattice</li>
-<li>Display the first Brillouin zone in reciprocal space</li>
+<li>Use a 2D square lattice and its reciprocal lattice</li>
+<li>Support the first, second and third Brillouin zones</li>
 <li>Show the Bragg lines that define the zone boundaries</li>
-<li>Clearly communicate its assumptions and coordinate units</li>
+<li>Colour different zones with different colour</li>
 
   </template>
 </CourseProject>
