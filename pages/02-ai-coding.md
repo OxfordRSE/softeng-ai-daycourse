@@ -673,17 +673,18 @@ What did Ruff identify or change? Does this establish that the software behaves 
 <!--
 Presenter demonstration:
 
-Add an unused variable to sir.py, for example:
+Add an unused local variable inside an existing function in the selected
+project's application file (`sir.py` or `brillouin.py`), for example:
 
     unused = 42
 
 Run:
-    ruff check sir.py
+    ruff check .
 
 Show the F841 warning, then remove the variable.
 
 Explain that Ruff detects certain code-quality problems,
-but cannot establish that the SIR model is correct.
+but cannot establish that the application's scientific results are correct.
 -->
 
 ---
