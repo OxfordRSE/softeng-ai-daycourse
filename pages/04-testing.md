@@ -369,6 +369,13 @@ S_t + I_t + R_t = N
 $$
 
   </template>
+  <template #brillouin>
+
+<span />
+
+All Brillouin zones have the **same area**, $(2\pi/a)^2$ for a square lattice with constant $a$.
+
+  </template>
 </CourseProject>
 
 ::left::
@@ -390,6 +397,29 @@ def test_population_conservation():
 ```
 
   </template>
+  <template #brillouin>
+
+Create `test_brillouin.py`:
+
+```python
+import numpy as np
+import pytest
+from brillouin import construct_zone
+
+def polygon_area(vertices):
+    edges = zip(vertices, vertices[1:] + vertices[:1])
+    return abs(sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2) in edges)) / 2
+
+@pytest.mark.parametrize("a", [0.5, 1, 2])
+def test_zone_areas(a):
+    scale = 2 * np.pi / a
+    for zone in (1, 2, 3):
+        polygons = construct_zone(zone)
+        area = sum(polygon_area(p) for p in polygons) * scale**2
+        assert area == pytest.approx(scale**2)
+```
+
+  </template>
 </CourseProject>
 
 ::right::
@@ -405,6 +435,19 @@ pytest
 ```
 
   </template>
+  <template #brillouin>
+
+Run:
+
+```bash
+pip install pytest
+pytest
+```
+::question
+Is this test sufficient to confirm these Brillouin zones are correct?
+::
+
+  </template>
 </CourseProject>
 
 ::bottom::
@@ -416,6 +459,8 @@ pytest
 What does this test establish about our model?
 ::
 
+  </template>
+  <template #brillouin>
   </template>
 </CourseProject>
 
@@ -433,6 +478,13 @@ layout: two-cols-header
 <span />
 
 We want to support **vaccination before the epidemic begins**. Vaccination moves a fraction of the initially susceptible population directly into the recovered compartment.
+
+  </template>
+  <template #brillouin>
+
+<span />
+
+We want to support a **rectangular lattice** with a lattice constant $b$. Omitting $b$ keeps the square lattice.
 
   </template>
 </CourseProject>
@@ -461,21 +513,33 @@ def test_initial_vaccination():
 ```
 
   </template>
+  <template #brillouin>
+
+Add this test to `test_brillouin.py`:
+
+```python
+def test_rectangular_first_zone():
+    polygons = construct_zone(1, a=2, b=4)
+    vertices = [point for polygon in polygons for point in polygon]
+    xs, ys = zip(*vertices)
+
+    assert min(xs) == pytest.approx(-0.5)
+    assert max(xs) == pytest.approx(0.5)
+    assert min(ys) == pytest.approx(-0.25)
+    assert max(ys) == pytest.approx(0.25)
+    assert sum(polygon_area(p) for p in polygons) == pytest.approx(0.5)
+```
+
+  </template>
 </CourseProject>
 
 ::right::
-
-<CourseProject>
-  <template #sir>
 
 Run `pytest` again.
 
 ::question
 Why does the new test fail?
 ::
-
-  </template>
-</CourseProject>
 
 <ProjectSelector />
 
@@ -562,6 +626,25 @@ Review the proposed plan.
 **Does it address the requirement without introducing unrelated changes?**
 
   </template>
+  <template #brillouin>
+
+You now have a **failing test that defines the required behaviour**.
+
+In VS Code Chat, select **Plan** mode and ask:
+
+```text
+Extend the Brillouin visualiser to support a rectangular lattice with positive constants a and b. Omitting b means b=a.
+Use reciprocal spacings 2pi/a and 2pi/b. The new test expects construct_zone(1, a=2, b=4) to return the correct first-zone bounds. Modify the CLI with corresponding additional parameters.
+A failing test has already been added.
+Inspect the implementation and propose the smallest change needed to satisfy the test while preserving existing behaviour.
+Do not modify any files yet.
+```
+
+Review the proposed plan.
+
+**Does it address the requirement without introducing unrelated changes?**
+
+  </template>
 </CourseProject>
 
 ::right::
@@ -586,13 +669,32 @@ Then:
 3. Inspect the changes AI made.
 
   </template>
+  <template #brillouin>
+
+In the same conversation, switch to **Agent** mode and ask:
+
+```text
+Implement the agreed rectangular-lattice change.
+Do not modify the tests or any existing behaviour.
+Keep the change small and focused.
+Run pytest and report the results.
+Do not commit or push changes.
+```
+
+Then:
+
+1. Run `pytest`.
+2. Confirm the new and existing tests pass.
+3. Inspect the changes AI made.
+
+  </template>
 </CourseProject>
 
 <ProjectSelector />
 
 ---
 
-# Going further — Test your simulator
+# Going further — Test your application
 
 <CourseProject>
   <template #sir>
@@ -606,6 +708,21 @@ Choose a challenge:
 - **Known answer:** Does the first-day update match a hand calculation?
 - **Model properties:** Do compartment populations remain non-negative?
 - **New feature:** Introduce vaccination on a configurable day.
+
+Use AI to help develop the tests, but decide what behaviour you expect before asking it to implement changes.
+
+  </template>
+  <template #brillouin>
+
+<span />
+
+Choose a challenge:
+
+- **Regression:** Does omitting $b$ give the same zones as $b=a$?
+- **Validation:** Are zero, negative and non-finite lattice constants rejected?
+- **Known answer:** Do the Brillouin zones match those reported in literature?
+- **Zone properties:** Do rectangular zones all have the same area?
+- **New feature:** Explore ways to support arbitrary order of Brillouin zones.
 
 Use AI to help develop the tests, but decide what behaviour you expect before asking it to implement changes.
 
